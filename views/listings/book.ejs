@@ -1,0 +1,210 @@
+<% layout("/layouts/boilerplate") %>
+
+<style>
+    .booking-container {
+        max-width: 1000px;
+        margin: 2rem auto;
+    }
+    .pay-heading{
+        color: blueviolet;
+    }
+
+    .booking-card {
+        border: none;
+        border-radius: 1rem;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+    }
+
+    .booking-card .card-body {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start; 
+        justify-content: center;
+        margin-left: 2rem;
+        height: 100%;
+        padding: 1.5rem;
+    }
+
+    .listing-preview-img {
+        width: 100%;
+        height: 100%;
+        min-height: 200px;
+        object-fit: cover;
+    }
+
+    .payment-summary-box {
+        background-color: #f8f9fa;
+        border-radius: 0.75rem;
+        padding: 1.5rem;
+        border: 1px solid #dee2e6;
+    }
+
+    .price-line {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.5rem;
+        font-size: 1.1rem;
+    }
+
+    .total-line {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 2px solid #dee2e6;
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: black;
+    }
+
+    .pay-btn {
+        background-color: blueviolet;
+        color: white;
+        border: none;
+        padding: 0.8rem;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .pay-btn:hover {
+        background-color: #7a32cc;
+        transform: translateY(-2px);
+        color: white;
+    }
+
+    @media (max-width: 991px) {
+        .payment-summary-box {
+            margin-top: 2rem;
+            position: static !important; /* Remove sticky on tablet/mobile */
+        }
+    }
+
+    @media (max-width: 767px) {
+        .booking-container {
+            margin: 1rem auto;
+        }
+        .listing-preview-img {
+            height: 250px;
+        }
+        .booking-card .card-body {
+            align-items: center;
+            text-align: center;
+        }
+    }
+</style>
+
+<div class="container booking-container">
+    <div class="row">
+        <div class="col-12">
+            <h2 class="mb-4 pay-heading"><i class="fa-solid fa-credit-card me-2"></i>Confirm and Pay</h2>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="card booking-card mb-4">
+                <div class="row g-0">
+                    <div class="col-md-5">
+                        <img src="<%= listing.image.url %>" class="listing-preview-img" alt="listing_img">
+                    </div>
+                    <div class="col-md-7">
+                        <div class="card-body">
+                            <h4 class="card-title"><%= listing.title %></h4>
+                            <p class="text-muted mb-2">
+                                <i class="fa-solid fa-location-dot me-1"></i>
+                                <%= listing.location %>, <%= listing.country %>
+                            </p>
+                            <p class="mb-0"><strong>&#8377; <%= listing.price.toLocaleString("en-IN") %></strong> / night</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <form action="/listings/<%= listing._id %>/payment" method="POST" class="needs-validation" novalidate>
+                <div class="card booking-card p-4 mb-4">
+                    <h5 class="mb-3">Your Trip Details</h5>
+                    <div class="row">
+                        <div class="col-sm-6 mb-3">
+                            <label for="checkin" class="form-label">Check-in</label>
+                            <input type="date" id="checkin" name="booking[checkin]" class="form-control" required>
+                        </div>
+                        <div class="col-sm-6 mb-3">
+                            <label for="checkout" class="form-label">Check-out</label>
+                            <input type="date" id="checkout" name="booking[checkout]" class="form-control" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-0">
+                        <label for="requirements" class="form-label">Special Requirements</label>
+                        <textarea name="booking[requirements]" id="requirements" class="form-control" rows="3" placeholder="Any requests for the host?"></textarea>
+                    </div>
+
+                    <input type="hidden" name="booking[totalPrice]" id="hidden-total">
+                </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="payment-summary-box sticky-top" style="top: 100px;">
+                <h5 class="mb-4">Price Details</h5>
+
+                <div class="price-line">
+                    <span>&#8377; <span id="base-price"><%= listing.price %></span> x <span id="days-count">0</span> nights</span>
+                    <span>&#8377; <span id="sub-total">0</span></span>
+                </div>
+
+                <div class="price-line">
+                    <span>Service fee</span>
+                    <span class="text-success">Free</span>
+                </div>
+
+                <div class="total-line">
+                    <span>Total (INR)</span>
+                    <span>&#8377; <span id="total-amount">0</span></span>
+                </div>
+
+                <button class="btn btn-lg w-100 pay-btn mt-4">Book</button>
+                <p class="text-center text-muted small mt-3">You won't be charged yet</p>
+            </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    const checkinInput = document.getElementById("checkin");
+    const checkoutInput = document.getElementById("checkout");
+    const basePrice = parseInt(document.getElementById("base-price").innerText);
+    const daysDisplay = document.getElementById("days-count");
+    const subTotalDisplay = document.getElementById("sub-total");
+    const totalDisplay = document.getElementById("total-amount");
+    const hiddenTotalInput = document.getElementById("hidden-total");
+
+    const today = new Date().toISOString().split('T')[0];
+    checkinInput.setAttribute('min', today);
+
+    function calculateTotal() {
+        const d1 = new Date(checkinInput.value);
+        const d2 = new Date(checkoutInput.value);
+
+        if (checkinInput.value && checkoutInput.value && d2 > d1) {
+            const diffTime = Math.abs(d2 - d1);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            const finalAmount = diffDays * basePrice;
+
+            daysDisplay.innerText = diffDays;
+            subTotalDisplay.innerText = finalAmount.toLocaleString("en-IN");
+            totalDisplay.innerText = finalAmount.toLocaleString("en-IN");
+            hiddenTotalInput.value = finalAmount;
+        } else {
+            daysDisplay.innerText = "0";
+            subTotalDisplay.innerText = "0";
+            totalDisplay.innerText = "0";
+            hiddenTotalInput.value = 0;
+        }
+    }
+
+    checkinInput.addEventListener("change", () => {
+        checkoutInput.setAttribute('min', checkinInput.value);
+        calculateTotal();
+    });
+    checkoutInput.addEventListener("change", calculateTotal);
+</script>

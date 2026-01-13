@@ -1,0 +1,39 @@
+<% layout("/layouts/boilerplate") %>
+<div class="container mt-4">
+    <h2 class="mb-4">Owner Dashboard</h2>
+    <h5 class="text-muted mb-4">Manage Bookings for Your Properties</h5>
+
+    <div class="table-responsive shadow-sm border rounded-3">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Property</th>
+                    <th>Guest Name</th>
+                    <th>Check-in</th>
+                    <th>Check-out</th>
+                    <th>Earnings</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (ownerBookings.length > 0) { %>
+                    <% for(let b of ownerBookings) { %>
+                        <tr>
+                            <td>
+                                <strong><%= b.listing.title %></strong><br>
+                                <small class="text-muted"><%= b.listing.location %></small>
+                            </td>
+                            <td><%= b.user.username %></td>
+                            <td><%= b.checkin.toDateString() %></td>
+                            <td><%= b.checkout.toDateString() %></td>
+                            <td class="text-success fw-bold">&#8377; <%= b.totalPrice.toLocaleString("en-IN") %></td>
+                        </tr>
+                    <% } %>
+                <% } else { %>
+                    <tr>
+                        <td colspan="5" class="text-center py-5 text-muted">No one has booked your listings yet.</td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</div>

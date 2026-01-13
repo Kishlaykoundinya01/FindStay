@@ -1,0 +1,190 @@
+<% layout("/layouts/boilerplate") %>
+
+<style>
+    .filters-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        margin: 1rem 0;
+        width: 100%;
+    }
+
+    #filters {
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+        max-width: 90%;
+        padding: 0.5rem 0;
+    }
+
+    #filters::-webkit-scrollbar {
+        display: none;
+    }
+
+    .filter {
+        text-align: center;
+        margin: 0 1rem;
+        opacity: 0.7;
+        transition: 0.2s;
+        text-decoration: none;
+        color: inherit;
+        flex: 0 0 auto;
+        border-bottom: 2px solid transparent;
+    }
+
+    .filter:hover {
+        opacity: 1;
+        border-bottom: 2px solid #fe424d;
+        cursor: pointer;
+    }
+
+    .filter i {
+        font-size: 1.2rem;
+    }
+
+    .filter p {
+        font-size: 0.8rem;
+        margin-top: 0.2rem;
+        margin-bottom: 0;
+    }
+
+    .scroll-btn {
+        background: white;
+        border: 1px solid #b2b2b2;
+        border-radius: 50%;
+        min-width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 5;
+        box-shadow: 0px 2px 4px rgba(0,0,0,0.1);
+    }
+
+    @media (max-width: 767px) {
+        .scroll-btn {
+            display: none;
+        }
+        #filters {
+            max-width: 100%;
+        }
+        .filter {
+            margin: 0 0.75rem;
+        }
+    }
+</style>
+
+<div class="filters-container">
+    <button class="scroll-btn me-2" id="scroll-left">
+        <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <div id="filters">
+        <a href="/listings?category=Trending" class="filter">
+            <div><i class="fa-solid fa-fire"></i></div>
+            <p>Trending</p>
+        </a>
+        <a href="/listings?category=Rooms" class="filter">
+            <div><i class="fa-solid fa-bed"></i></div>
+            <p>Rooms</p>
+        </a>
+        <a href="/listings?category=Mountains" class="filter">
+            <div><i class="fa-solid fa-mountain"></i></div>
+            <p>Mountains</p>
+        </a>
+        <a href="/listings?category=Castles" class="filter">
+            <div><i class="fa-solid fa-fort-awesome"></i></div>
+            <p>Castles</p>
+        </a>
+        <a href="/listings?category=Iconic Cities" class="filter">
+            <div><i class="fa-solid fa-city"></i></div>
+            <p>Cities</p>
+        </a>
+        <a href="/listings?category=Amazing Pools" class="filter">
+            <div><i class="fa-solid fa-person-swimming"></i></div>
+            <p>Pools</p>
+        </a>
+        <a href="/listings?category=Camping" class="filter">
+            <div><i class="fa-solid fa-campground"></i></div>
+            <p>Camping</p>
+        </a>
+        <a href="/listings?category=Farms" class="filter">
+            <div><i class="fa-solid fa-cow"></i></div>
+            <p>Farms</p>
+        </a>
+        <a href="/listings?category=Arctic" class="filter">
+            <div><i class="fa-solid fa-snowflake"></i></div>
+            <p>Arctic</p>
+        </a>
+        <a href="/listings?category=Domes" class="filter">
+            <div><i class="fa-solid fa-igloo"></i></div>
+            <p>Domes</p>
+        </a>
+        <a href="/listings?category=Boats" class="filter">
+            <div><i class="fa-solid fa-ship"></i></div>
+            <p>Boats</p>
+        </a>
+    </div>
+
+    <button class="scroll-btn ms-2" id="scroll-right">
+        <i class="fa-solid fa-chevron-right"></i>
+    </button>
+</div>
+
+<div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1 mt-3">
+    <% if (allListings.length > 0) { %>
+        <% for(let listing of allListings){ %>
+            <a href="/listings/<%= listing._id%>" class="listing-link">
+                <div class="card col listing-card">
+                    <img src="<%= listing.image.url %>" class="card-img-top" alt="listing_image" style="height: 20rem;">
+                    <div class="card-img-overlay"></div>
+                    <div class="card-body">
+                        <p class="card-text">
+                            <b><%= listing.title %></b> <br>
+                            &#8377; <%= listing.price.toLocaleString("en-IN")%> / night 
+                        </p>
+                    </div>
+                </div>
+            </a>
+        <% } %>
+    <% } else { %>
+        <div class="col-12 text-center mt-5">
+            <div class="no-results shadow-sm p-5 border rounded-4 bg-light">
+                <i class="fa-solid fa-magnifying-glass mb-3" style="font-size: 3rem; color: #fe424d; opacity: 0.5;"></i>
+                <h2>No listings found</h2>
+                <p class="text-muted">We couldn't find any stays matching your search or category.</p>
+                <a href="/listings" class="btn btn-outline-dark mt-3 px-4">Clear All Filters</a>
+            </div>
+        </div>
+    <% } %>
+</div>
+
+<script>
+    const filters = document.getElementById('filters');
+    const scrollLeft = document.getElementById('scroll-left');
+    const scrollRight = document.getElementById('scroll-right');
+
+    scrollRight.addEventListener('click', () => {
+        filters.scrollBy({ left: 350, behavior: 'smooth' });
+    });
+
+    scrollLeft.addEventListener('click', () => {
+        filters.scrollBy({ left: -350, behavior: 'smooth' });
+    });
+
+    const updateArrows = () => {
+        scrollLeft.style.visibility = filters.scrollLeft <= 5 ? 'hidden' : 'visible';
+        let maxScroll = filters.scrollWidth - filters.clientWidth;
+        scrollRight.style.visibility = filters.scrollLeft >= (maxScroll - 5) ? 'hidden' : 'visible';
+    };
+
+    filters.addEventListener('scroll', updateArrows);
+    window.addEventListener('resize', updateArrows);
+    updateArrows();
+</script>

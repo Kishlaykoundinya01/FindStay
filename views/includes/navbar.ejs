@@ -1,0 +1,142 @@
+<style>
+  .brand-logo {
+    height: 170px; 
+    width: auto;
+    object-fit: contain;
+    transition: all 0.3s ease;
+    display: block;
+  }
+
+  .brand-name {
+    text-decoration: none;
+    color: blueviolet;
+    font-weight: 600;
+    font-size: 1.5rem;
+    margin-left: -25px; 
+  }
+
+  .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 0;
+  }
+
+  
+  .search-btn {
+    background-color: blueviolet;
+    color: #fff;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 25px;
+  }
+
+  .search-btn:hover {
+    background-color: blueviolet;
+    color: #fff;
+  }
+
+  
+  .search-inp {
+    border-radius: 25px;
+    padding: 0.5rem 1rem;
+    width: 14rem;
+    transition: width 0.3s ease;
+  }
+
+  
+  .search-icon-mobile {
+    background-color: blueviolet;
+    color: white;
+    height: 2.2rem;
+    width: 2.2rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 1rem;
+  }
+
+  
+  .navbar-center-search {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+  }
+
+  
+  @media (max-width: 767px) {
+    .navbar-center-search {
+      display: none !important;
+    }
+  }
+
+  
+  @media (max-width: 1200px) {
+    .brand-logo { height: 120px; }
+    .brand-name { font-size: 1.3rem; margin-left: -15px; }
+    .search-inp { width: 10rem; }
+  }
+
+  @media (max-width: 767px) {
+    .brand-logo { height: 100px; }
+    .brand-name { display: none; } 
+    .navbar-brand { margin-right: 0 !important; padding: 0 !important; }
+  }
+</style>
+
+<nav class="navbar navbar-expand-md bg-body-white border-bottom sticky-top py-0">
+  <div class="container-fluid position-relative d-flex align-items-center">
+    
+    <div class="brand-group">
+      <a class="navbar-brand" href="/listings">
+        <img src="/logo.png" alt="Logo" class="brand-logo">
+      </a>
+      <a class="brand-name" href="/listings">
+        <span class="d-none d-md-inline">FindStay</span>
+      </a>
+    </div>
+
+    <div class="navbar-center-search d-none d-md-block">
+      <form class="d-flex" role="search" action="/listings" method="GET">
+        <input class="form-control me-2 search-inp" type="search" placeholder="Search stays" name="search" />
+        <button class="btn search-btn" type="submit">
+          <i class="fa-solid fa-magnifying-glass"></i> Search
+        </button>
+      </form>
+    </div>
+
+    <div class="ms-auto d-flex align-items-center">
+      
+      <div class="d-md-none me-2">
+        <a href="/listings" class="search-icon-mobile">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </a>
+      </div>
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+        <div class="navbar-nav">
+          <a class="nav-link d-md-none" href="/listings">Explore</a>
+          
+          <a class="nav-link" href="/listings/new">List your stay</a>
+          
+          <% if (!currUser){ %>
+            <a class="nav-link" href="/signup"><b>SignUp</b></a>
+            <a class="nav-link" href="/login"><b>Login</b></a>
+          <% } %>
+          <% if (currUser){ %>
+            <a class="nav-link" href="/logout"><b>Logout</b></a>
+          <% } %>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</nav>

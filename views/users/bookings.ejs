@@ -1,0 +1,35 @@
+<% layout("/layouts/boilerplate") %>
+<div class="container mt-4">
+    <h2 class="mb-4">Your Booked Stays</h2>
+    <div class="row">
+        <% if (bookings.length > 0) { %>
+            <% for(let b of bookings) { %>
+                <div class="col-12 mb-3">
+                    <div class="card shadow-sm h-100 overflow-hidden">
+                        <div class="row g-0">
+                            <div class="col-md-3">
+                                <img src="<%= b.listing.image.url %>" class="img-fluid h-100" style="object-fit: cover; min-height: 150px;" alt="stay">
+                            </div>
+                            <div class="col-md-9">
+                                <div class="card-body">
+                                    <h5 class="card-title"><%= b.listing.title %></h5>
+                                    <p class="card-text text-muted mb-2">
+                                        <i class="fa-regular fa-calendar-days me-2"></i>
+                                        <%= b.checkin.toDateString() %> to <%= b.checkout.toDateString() %>
+                                    </p>
+                                    <p class="card-text"><strong>Total Paid:</strong> &#8377; <%= b.totalPrice.toLocaleString("en-IN") %></p>
+                                    <a href="/listings/<%= b.listing._id %>" class="btn btn-sm btn-outline-dark">View Listing</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <% } %>
+        <% } else { %>
+            <div class="col-12 text-center mt-5">
+                <p class="text-muted">You haven't booked any stays yet.</p>
+                <a href="/listings" class="btn btn-dark">Start Exploring</a>
+            </div>
+        <% } %>
+    </div>
+</div>
