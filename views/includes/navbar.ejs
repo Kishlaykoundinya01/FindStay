@@ -1,6 +1,6 @@
 <style>
   .brand-logo {
-    height: 170px; 
+    height: 170px;
     width: auto;
     object-fit: contain;
     transition: all 0.3s ease;
@@ -12,7 +12,7 @@
     color: blueviolet;
     font-weight: 600;
     font-size: 1.5rem;
-    margin-left: -25px; 
+    margin-left: -25px;
   }
 
   .brand-group {
@@ -21,7 +21,7 @@
     gap: 0;
   }
 
-  
+
   .search-btn {
     background-color: blueviolet;
     color: #fff;
@@ -37,7 +37,7 @@
     color: #fff;
   }
 
-  
+
   .search-inp {
     border-radius: 25px;
     padding: 0.5rem 1rem;
@@ -45,7 +45,7 @@
     transition: width 0.3s ease;
   }
 
-  
+
   .search-icon-mobile {
     background-color: blueviolet;
     color: white;
@@ -59,7 +59,7 @@
     font-size: 1rem;
   }
 
-  
+
   .navbar-center-search {
     position: absolute;
     left: 50%;
@@ -67,30 +67,65 @@
     z-index: 10;
   }
 
-  
+
   @media (max-width: 767px) {
     .navbar-center-search {
       display: none !important;
     }
   }
 
-  
+
   @media (max-width: 1200px) {
-    .brand-logo { height: 120px; }
-    .brand-name { font-size: 1.3rem; margin-left: -15px; }
-    .search-inp { width: 10rem; }
+    .brand-logo {
+      height: 120px;
+    }
+
+    .brand-name {
+      font-size: 1.3rem;
+      margin-left: -15px;
+    }
+
+    .search-inp {
+      width: 10rem;
+    }
+
+    .navbar-collapse {
+      position: absolute;
+      top: 100%;
+      right: 10px;
+      background-color: white;
+      z-index: 9999;
+      width: 200px;
+      padding: 1rem;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      border: 1px solid #ddd;
+    }
+
+    .navbar-nav {
+      margin-top: 0;
+    }
   }
 
   @media (max-width: 767px) {
-    .brand-logo { height: 100px; }
-    .brand-name { display: none; } 
-    .navbar-brand { margin-right: 0 !important; padding: 0 !important; }
+    .brand-logo {
+      height: 100px;
+    }
+
+    .brand-name {
+      display: none;
+    }
+
+    .navbar-brand {
+      margin-right: 0 !important;
+      padding: 0 !important;
+    }
   }
 </style>
 
 <nav class="navbar navbar-expand-md bg-body-white border-bottom sticky-top py-0">
   <div class="container-fluid position-relative d-flex align-items-center">
-    
+
     <div class="brand-group">
       <a class="navbar-brand" href="/listings">
         <img src="/logo.png" alt="Logo" class="brand-logo">
@@ -110,30 +145,31 @@
     </div>
 
     <div class="ms-auto d-flex align-items-center">
-      
+
       <div class="d-md-none me-2">
         <a href="/listings" class="search-icon-mobile">
           <i class="fa-solid fa-magnifying-glass"></i>
         </a>
       </div>
 
-      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+        data-bs-target="#navbarNavAltMarkup">
         <span class="navbar-toggler-icon"></span>
       </button>
 
       <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
         <div class="navbar-nav">
           <a class="nav-link d-md-none" href="/listings">Explore</a>
-          
+
           <a class="nav-link" href="/listings/new">List your stay</a>
-          
+
           <% if (!currUser){ %>
             <a class="nav-link" href="/signup"><b>SignUp</b></a>
             <a class="nav-link" href="/login"><b>Login</b></a>
-          <% } %>
-          <% if (currUser){ %>
-            <a class="nav-link" href="/logout"><b>Logout</b></a>
-          <% } %>
+            <% } %>
+              <% if (currUser){ %>
+                <a class="nav-link" href="/logout"><b>Logout</b></a>
+                <% } %>
         </div>
       </div>
     </div>

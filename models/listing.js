@@ -10,8 +10,8 @@ const listingSchema = new Schema({
     },
     description: String,
     image: {
-       url: String,
-       filename: String,
+        url: String,
+        filename: String,
     },
     price: Number,
     location: String,
@@ -22,21 +22,33 @@ const listingSchema = new Schema({
             type: Schema.Types.ObjectId,
             ref: "Review",
         },
-    ], 
+    ],
     owner: {
         type: Schema.Types.ObjectId,
         ref: "User",
     },
     category: {
         type: String,
-        enum: ["Trending", "Rooms", "Iconic Cities", "Mountains", "Castles", "Amazing Pools", "Camping", "Farms", "Arctic"],
+        enum: [
+            "Trending",
+            "Rooms",
+            "Iconic Cities",
+            "Mountains",
+            "Castles",
+            "Amazing Pools",
+            "Camping",
+            "Farms",
+            "Arctic",
+            "Domes",
+            "Boats"
+        ],
     }
 
 });
 
-listingSchema.post("findOneAndDelete", async (listing)=>{
-    if(listing){
-        await Review.deleteMany({_id: {$in: listing.reviews}});
+listingSchema.post("findOneAndDelete", async (listing) => {
+    if (listing) {
+        await Review.deleteMany({ _id: { $in: listing.reviews } });
     }
 })
 

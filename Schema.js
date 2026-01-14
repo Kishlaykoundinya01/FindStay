@@ -10,15 +10,17 @@ module.exports.listingSchema = joi.object({
         image: joi.string().allow("", null),
         
         category: joi.string().allow("", null).valid(
-            "Trending",
-            "Rooms",
-            "Iconic Cities",
-            "Mountains",
-            "Castles",
-            "Amazing Pools",
-            "Camping",
-            "Farms",
-            "Arctic"
+            "Trending", 
+            "Rooms", 
+            "Iconic Cities", 
+            "Mountains", 
+            "Castles", 
+            "Amazing Pools", 
+            "Camping", 
+            "Farms", 
+            "Arctic",
+            "Domes", 
+            "Boats"  
         ).required()
     }).required()
 });
